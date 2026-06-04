@@ -1,0 +1,73 @@
+# 15分足 v8: 全特徴量追加（ADX + 出来高 + リターンラグ + ATR比率 + EMA乖離 + 時間帯 + 曜日）
+seed: 42
+data:
+  symbol: BTC_JPY
+  timeframes: [15min, 1hour]
+  period:
+    start: 2023-06-01
+    end: 2025-05-31
+  missing_policy: drop
+features:
+  base_timeframe: 15min
+  context_timeframes: [1hour]
+  generators:
+    - name: ema
+      params: { periods: [5, 9, 21, 50] }
+    - name: rsi
+      params: { period: 14 }
+    - name: atr
+      params: { period: 14 }
+    - name: macd
+      params: { fast: 12, slow: 26, signal: 9 }
+    - name: bbands
+      params: { period: 20, num_std: 2.0 }
+    - name: stoch
+      params: { k_period: 14, d_period: 3 }
+    - name: adx
+      params: { period: 14 }
+    - name: volume_change
+      params: { periods: [5, 20] }
+    - name: returns_lag
+      params: { lags: [1, 3, 5, 10, 20] }
+    - name: atr_ratio
+      params: { short: 7, long: 28 }
+    - name: ema_spread
+      params: { fast: 9, slow: 50 }
+    - name: time_of_day
+      params: {}
+    - name: day_of_week
+      params: {}
+labeling:
+  take_profit_mult: 2.0
+  stop_loss_mult: 2.0
+  time_barrier_bars: 100
+  barrier_timeframe: 15min
+split:
+  train_period_days: 180
+  test_period_days: 30
+  step_days: 30
+model:
+  name: lightgbm
+  params:
+    n_estimators: 300
+    num_leaves: 31
+    learning_rate: 0.03
+    min_child_samples: 50
+    colsample_bytree: 0.7
+    subsample: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+  signal_threshold: 0.92
+backtest:
+  taker_fee_rate: 0.0009
+  slippage_rate: 0.0005
+  leverage_fee_daily: 0.0004
+  max_concurrent_positions: 1
+  position_size: 0.01
+gate:
+  min_sharpe: 0.5
+  max_drawdown: 0.25
+  min_trades: 10
+mlflow:
+  tracking_uri: ./mlruns
+  experiment_name: longterm_15m_08_full

@@ -1,0 +1,18 @@
+# ==== Phase 2 自動売買システム固有の除外 ====
+
+# 状態ファイル（トレーダー↔ダッシュボード共有）
+state/*.json
+!state/.gitkeep  # ディレクトリはコミットする（空ディレクトリ維持用）
+
+# UV lockfile（自動生成）
+uv.lock
+
+# 環境変数
+.env
+
+# ==== 以下はルート .gitignore で既に除外（参考） ====
+# Python
+# __pycache__/
+# *.pyc
+# .venv/
+# .env

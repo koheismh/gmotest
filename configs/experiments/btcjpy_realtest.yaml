@@ -1,0 +1,53 @@
+# 実データ動作確認用（短期間）
+
+seed: 42
+
+data:
+  symbol: BTC_JPY
+  timeframes: [1min, 15min]
+  period:
+    start: 2025-05-25
+    end: 2025-05-31
+  missing_policy: drop
+
+features:
+  base_timeframe: 1min
+  context_timeframes: [15min]
+  generators:
+    - name: ema
+      params: { periods: [9, 21] }
+    - name: rsi
+      params: { period: 14 }
+    - name: atr
+      params: { period: 14 }
+
+labeling:
+  take_profit_mult: 2.0
+  stop_loss_mult: 1.0
+  time_barrier_bars: 20
+  barrier_timeframe: 15min
+
+split:
+  train_period_days: 3
+  test_period_days: 1
+  step_days: 1
+
+model:
+  name: lightgbm
+  params: { n_estimators: 50, num_leaves: 31, learning_rate: 0.1 }
+  signal_threshold: 0.4
+
+backtest:
+  taker_fee_rate: 0.0009
+  slippage_rate: 0.0005
+  leverage_fee_daily: 0.0004
+  max_concurrent_positions: 1
+
+gate:
+  min_sharpe: -100.0
+  max_drawdown: 1.0
+  min_trades: 0
+
+mlflow:
+  tracking_uri: ./mlruns
+  experiment_name: btcjpy_realtest

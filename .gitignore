@@ -1,0 +1,69 @@
+# ==== Python (共通) ====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# ==== Virtual environments ====
+# Phase 1 メイン環境
+.venv/
+# Phase 2 サブプロジェクト環境
+trading-system/.venv/
+
+# ==== Phase 1: ML実験プラットフォーム ====
+# 生成データ（API取得）
+data/
+# 学習成果物（モデルバンドル）
+artifacts/
+# MLflow 実験管理
+mlruns/
+# 評価レポート
+reports/
+
+# ==== Phase 2: 自動売買システム ====
+# トレーダー状態ファイル
+trading-system/state/*.json
+# 一時的なテスト状態ファイル
+trading-system/state/*_test*.json
+# UV lockfile（自動生成）
+trading-system/uv.lock
+
+# ==== テスト・カバレッジ ====
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+.tox/
+
+# ==== シークレット・環境変数 ====
+.env
+.env.local
+.env.*.local
+
+# ==== エディタ・IDE ====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ==== システム・OS ====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ==== ログファイル ====
+*.log
+logs/
+
+# ==== UV キャッシュ ====
+.uv/
+
+# ==== Jupyter ノートブック ====
+.ipynb_checkpoints/
+*.ipynb_checkpoints

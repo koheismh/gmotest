@@ -1,0 +1,11 @@
+# BTC/JPY ベースライン実験。default.yaml からの差分のみ記述する。
+
+mlflow:
+  experiment_name: btcjpy_baseline
+
+model:
+  name: lightgbm
+  params:
+    num_leaves: 63
+    learning_rate: 0.05
+    n_estimators: 400

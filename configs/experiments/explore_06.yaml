@@ -1,0 +1,51 @@
+# 探索6: 超厳選エントリー(threshold=0.85), tp=2 sl=1, 時間バリア20
+seed: 42
+data:
+  symbol: BTC_JPY
+  timeframes: [1min, 15min]
+  period:
+    start: 2025-05-25
+    end: 2025-05-31
+  missing_policy: drop
+features:
+  base_timeframe: 1min
+  context_timeframes: [15min]
+  generators:
+    - name: ema
+      params: { periods: [5, 9, 21, 50] }
+    - name: rsi
+      params: { period: 14 }
+    - name: atr
+      params: { period: 14 }
+    - name: macd
+      params: { fast: 12, slow: 26, signal: 9 }
+    - name: bbands
+      params: { period: 20, num_std: 2.0 }
+    - name: stoch
+      params: { k_period: 14, d_period: 3 }
+labeling:
+  take_profit_mult: 2.0
+  stop_loss_mult: 1.0
+  time_barrier_bars: 20
+  barrier_timeframe: 15min
+split:
+  train_period_days: 4
+  test_period_days: 1
+  step_days: 1
+model:
+  name: lightgbm
+  params: { n_estimators: 300, num_leaves: 15, learning_rate: 0.02, min_child_samples: 50 }
+  signal_threshold: 0.85
+backtest:
+  taker_fee_rate: 0.0009
+  slippage_rate: 0.0005
+  leverage_fee_daily: 0.0004
+  max_concurrent_positions: 1
+  position_size: 0.01
+gate:
+  min_sharpe: 0.5
+  max_drawdown: 0.25
+  min_trades: 10
+mlflow:
+  tracking_uri: ./mlruns
+  experiment_name: explore_06

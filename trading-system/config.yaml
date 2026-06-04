@@ -1,0 +1,33 @@
+# Phase 2 自動売買設定
+# 口座未入金・APIキー未取得のため、発注はモックモードで動作する。
+
+# 使用する成果物バンドル
+bundle:
+  path: ../artifacts/BTC_JPY_lightgbm_20260603
+  signal_threshold: 0.5
+
+# データフィード
+feed:
+  symbol: BTC_JPY
+  base_timeframe: 15min
+  context_timeframes:
+    - 1hour
+  poll_interval_sec: 60        # APIポーリング間隔（秒）
+  warmup_bars: 100             # 推論に必要なウォームアップ本数
+
+# 発注
+order:
+  mode: mock                   # mock | live（将来API接続時に live に変更）
+  position_size: 0.01          # BTC
+  max_positions: 1
+  taker_fee_rate: 0.0009
+
+# GMO Private API（live モード時に必要）
+gmo:
+  api_key: "${GMO_API_KEY:-}"
+  api_secret: "${GMO_API_SECRET:-}"
+
+# ダッシュボード
+dashboard:
+  state_file: ./state/trader_state.json
+  port: 8501
