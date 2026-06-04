@@ -21,11 +21,46 @@ GMOコインの仮想通貨を対象とした、機械学習による自動売�
 - Python >= 3.12
 - [uv](https://docs.astral.sh/uv/)（パッケージ管理）
 
-## セットアップ
+## クイックスタート
 
 ```bash
-# 依存のインストール（開発用ツール込み）
+# 1. リポジトリのクローン
+git clone https://github.com/koheismh/gmotest.git
+cd gmotest
+
+# 2. Phase 1（ML実験プラットフォーム）のセットアップ
 uv sync --extra dev
+
+# 3. 動作確認
+uv run mltrading version
+uv run pytest
+
+# 4. Phase 2（自動売買システム）のセットアップ
+cd trading-system
+uv sync
+cd ..
+```
+
+### Phase 1 を使う
+
+```bash
+# パイプライン全体を実行（データはリポジトリに同梱済み）
+uv run mltrading run-all --config configs/experiments/btcjpy_baseline.yaml --skip-fetch
+
+# 設定の検証のみ
+uv run mltrading validate-config --config configs/experiments/btcjpy_baseline.yaml
+```
+
+### Phase 2 を使う
+
+```bash
+cd trading-system
+
+# トレーダー起動（モック発注）
+uv run trader --config config.yaml
+
+# ダッシュボード起動（別ターミナル）
+uv run streamlit run trading_system/dashboard.py -- --state ./state/trader_state.json
 ```
 
 ## 使い方（CLI）
