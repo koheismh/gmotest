@@ -1,0 +1,1 @@
+{"name": "lightgbm", "params": {"num_leaves": 31, "learning_rate": 0.03, "n_estimators": 300, "min_child_samples": 50, "colsample_bytree": 0.7, "subsample": 0.8, "reg_alpha": 0.1, "reg_lambda": 1.0}}

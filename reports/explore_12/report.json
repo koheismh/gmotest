@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-06-03T01:23:39.307451+00:00",
+  "ml_metrics": {
+    "accuracy": 0.5015048908954101,
+    "precision_macro": 0.3353397542663193,
+    "recall_macro": 0.33537302674211705,
+    "auc_ovr": 0.5982934336531333
+  },
+  "trading_metrics": {
+    "num_trades": 706.0,
+    "win_rate": 0.0084985835694051,
+    "avg_win": 90.46358005522893,
+    "avg_loss": 438.5387517097842,
+    "profit_loss_ratio": 0.20628411902603272,
+    "total_pnl": -306434.3447165176,
+    "max_drawdown": 0.3064343447165175,
+    "sharpe": -120.35744245491608,
+    "cumulative_return": -0.30643434471651754,
+    "final_equity": 693565.6552834825
+  },
+  "gate": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "sharpe",
+        "passed": false,
+        "actual": -120.35744245491608,
+        "threshold": 0.5,
+        "comparison": ">="
+      },
+      {
+        "name": "max_drawdown",
+        "passed": false,
+        "actual": 0.3064343447165175,
+        "threshold": 0.25,
+        "comparison": "<="
+      },
+      {
+        "name": "num_trades",
+        "passed": true,
+        "actual": 706.0,
+        "threshold": 10.0,
+        "comparison": ">="
+      }
+    ]
+  },
+  "config_snapshot": {
+    "symbol": "BTC_JPY",
+    "model": "lightgbm"
+  }
+}

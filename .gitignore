@@ -14,14 +14,8 @@ dist/
 trading-system/.venv/
 
 # ==== Phase 1: ML実験プラットフォーム ====
-# 生成データ（API取得）
-data/
-# 学習成果物（モデルバンドル）
-artifacts/
-# MLflow 実験管理
+# MLflow 実験管理（再実行で再生成可能）
 mlruns/
-# 評価レポート
-reports/
 
 # ==== Phase 2: 自動売買システム ====
 # トレーダー状態ファイル
